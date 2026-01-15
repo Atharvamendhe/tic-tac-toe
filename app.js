@@ -7,7 +7,7 @@ let title = document.querySelector("#title");
 
 let turnO = true; 
 let gameActive = true; 
-
+let moveCount = 0; // ADDED: Track moves for draw detection
 
 const winPatterns = [
   [0, 1, 2], [0, 3, 6], [0, 4, 8],
@@ -29,14 +29,14 @@ boxes.forEach((box, index) => {
       turnO = true;
     }
     
- 
+    moveCount++; // ADDED: Increment move count
+    
     title.innerText = turnO ? "O's Turn" : "X's Turn";
     
     checkWinner();
-    
+    checkDraw(); // ADDED: Check for draw
   });
 });
-
 
 const checkWinner = () => {
   for (let pattern of winPatterns) {
@@ -56,8 +56,21 @@ const checkWinner = () => {
   }
 };
 
+// ADDED: Draw detection function
+const checkDraw = () => {
+  if (moveCount >= 9 && gameActive) {
+    console.log("Game Draw!");
+    showDraw();
+    gameActive = false;
+  }
+};
 
-
+// ADDED: Show draw message
+const showDraw = () => {
+  msg.innerText = "Game ended in a Draw!";
+  msgContainer.classList.remove("hide");
+  title.innerText = "It's a Draw!";
+};
 
 const highlightWinningBoxes = (pattern) => {
   pattern.forEach(index => {
@@ -66,17 +79,16 @@ const highlightWinningBoxes = (pattern) => {
   });
 };
 
-
 const showWinner = (winner) => {
   msg.innerText = `Congratulations! Winner is ${winner}`;
   msgContainer.classList.remove("hide");
   title.innerText = `${winner} Wins!`;
 };
 
-
 const resetGame = () => {
   turnO = true;
   gameActive = true;
+  moveCount = 0; // ADDED: Reset move count
   title.innerText = "Tic Tac Toe";
   
   boxes.forEach(box => {
@@ -89,10 +101,8 @@ const resetGame = () => {
   msgContainer.classList.add("hide");
 };
 
-
 restartBtn.addEventListener("click", resetGame);
 newGameBtn.addEventListener("click", resetGame);
-
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "r" || e.key === "R") {
