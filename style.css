@@ -1,19 +1,36 @@
-*{
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
-body{
+
+body {
     background-color: #03071E;
     text-align: center;
+    font-family: 'Arial', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2vmin;
 }
-.container{
+
+#title {
+    color: #E85D04;
+    font-size: 5vmin;
+    margin: 3vmin;
+    text-shadow: 0 0 1rem #DC2F02;
+}
+
+.container {
     height: 70vh;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.game{
+.game {
     height: 60vmin;
     width: 60vmin;
     display: flex;
@@ -23,7 +40,7 @@ body{
     gap: 1.5vmin;
 }
 
-.box{
+.box {
     height: 18vmin;
     width: 18vmin;
     border-radius: 2rem;
@@ -32,42 +49,79 @@ body{
     background-color: #E85D04;
     font-size: 9vmin;
     color: #370617;
+    font-weight: bold;
+    transition: all 0.2s ease;
 }
-#restart-btn{
-    padding: 1rem;
-    font-size: 1.25rem;
-    background-color: #DC2F02;
-    border-radius: 1rem;
-    
-}
-#new-btn{
-    padding: 1rem;
-    font-size: 1.25rem;
-    background-color: #DC2F02;
-    border-radius: 1rem;
-}
-.msg{
-    color: #E85D04;
-    font-size: 8vmin;
-}
-.hide{
-    display: none;
-}
-#restart-btn:hover, #new-btn:hover {
-    background-color: #E85D04;
-    transform: scale(1.05);
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
+
 .box:hover {
     background-color: #F48C06;
     cursor: pointer;
     transform: scale(1.02);
-    transition: all 0.2s ease;
 }
-#title {
+
+#restart-btn, #new-btn {
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+    background-color: #DC2F02;
+    color: white;
+    border: none;
+    border-radius: 1rem;
+    margin: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#restart-btn:hover, #new-btn:hover {
+    background-color: #E85D04;
+    transform: scale(1.05);
+}
+
+.msg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(3, 7, 30, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#msg {
     color: #E85D04;
-    font-size: 5vmin;
-    margin: 3vmin;
+    font-size: 8vmin;
+    margin-bottom: 5vmin;
     text-shadow: 0 0 1rem #DC2F02;
+}
+
+.hide {
+    display: none;
+}
+
+/* Instructions */
+.instructions {
+    color: #9D0208;
+    margin-top: 2rem;
+    font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .game {
+        height: 80vmin;
+        width: 80vmin;
+    }
+    
+    .box {
+        height: 24vmin;
+        width: 24vmin;
+        font-size: 12vmin;
+    }
+    
+    #msg {
+        font-size: 10vmin;
+    }
 }
